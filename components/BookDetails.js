@@ -1,11 +1,32 @@
 
-import { Container, Row, Col } from "react-bootstrap";
+import { useState } from "react";
+import { useAtom } from "jotai";
+import { Button, Container, Row, Col } from "react-bootstrap";
+import { favouritesAtom } from "@/store";
 
-export default function BookDetails({ book }) {
+export default function BookDetails({ book, workId, showFavouriteBtn = true }) {
+  const [favouritesList, setFavouritesList] = useAtom(favouritesAtom);
+
+  const [showAdded, setShowAdded] = useState(
+    favouritesList.includes(workId)
+  );
+
   const description =
     typeof book?.description === "string"
       ? book.description
       : book?.description?.value || "No description available.";
+
+  function favouritesClicked() {
+    if (showAdded) {
+      setFavouritesList((current) =>
+        current.filter((fav) => fav != workId)
+      );
+      setShowAdded(false);
+    } else {
+      setFavouritesList((current) => [...current, workId]);
+      setShowAdded(true);
+    }
+  }
 
   return (
     <Container>
@@ -58,6 +79,15 @@ export default function BookDetails({ book }) {
             </ul>
           ) : (
             <p>No additional links available.</p>
+          )}
+
+          {showFavouriteBtn && (
+            <Button
+              variant={showAdded ? "primary" : "outline-primary"}
+              onClick={favouritesClicked}
+            >
+              {showAdded ? "+ Favourite (added)" : "+ Favourite"}
+            </Button>
           )}
         </Col>
       </Row>

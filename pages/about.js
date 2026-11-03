@@ -46,7 +46,11 @@ export default function About(props) {
 
       <PageHeader text="Featured Book: The Colour of Magic" />
 
-      <BookDetails book={props.book} />
+      <BookDetails
+        book={props.book}
+        workId="OL453657W"
+        showFavouriteBtn={false}
+      />
     </>
   );
 }
