@@ -103,7 +103,7 @@ Search API: https://openlibrary.org/search.json
 - The favourites list is stored in memory and resets when the application is refreshed.
 - The application is intended to run locally using the Next.js development server.
 
-Author
+## Author
 
 Name: Merik Salvadore-Ally
 Course: WEB422
