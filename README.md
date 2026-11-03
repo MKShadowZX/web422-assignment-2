@@ -106,4 +106,5 @@ Search API: https://openlibrary.org/search.json
 ## Author
 
 Name: Merik Salvadore-Ally
+
 Course: WEB422
