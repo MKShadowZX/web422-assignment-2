@@ -11,13 +11,11 @@ export default function MainNav() {
         className="fixed-top"
         expand="lg"
       >
-        <Navbar.Brand>{}Merik Salvadore-Ally</Navbar.Brand>
+        <Navbar.Brand as={Link} href="/">
+          Merik Salvadore-Ally
+        </Navbar.Brand>
 
         <Nav className="me-auto">
-          <Nav.Link as={Link} href="/">
-            Books
-          </Nav.Link>
-
           <Nav.Link as={Link} href="/about">
             About
           </Nav.Link>

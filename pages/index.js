@@ -1,92 +1,115 @@
 
-import { useState, useEffect } from "react";
-import useSWR from "swr";
-import { useRouter } from "next/router";
-import { Pagination, Table } from "react-bootstrap";
-import PageHeader from "@/components/PageHeader";
-
-
-/**************************************************************************
- *
- * WEB422 – Assignment 1
+/********************************************************************************
+ * WEB422 – Assignment 02
  *
  * I declare that this assignment is my own work in accordance with Seneca's
  * Academic Integrity Policy:
  *
  * https://www.senecapolytechnic.ca/about/policies/academic-integrity-policy.html
  *
- * Name: Merik Salvadore-Ally  Student ID: 028966158  Date: 10-22-2026
+ * Name: Merik Salvadore-Ally  Student ID: 028966158  Date: 11-03-2026
  *
- **************************************************************************/
+ ********************************************************************************/
+
+
+import { useForm } from "react-hook-form";
+import { useRouter } from "next/router";
+import { Form, Button, Row, Col } from "react-bootstrap";
+import PageHeader from "@/components/PageHeader";
+
 export default function Home() {
-  const [page, setPage] = useState(1);
-  const [pageData, setPageData] = useState([]);
   const router = useRouter();
 
-  const author = "Terry Pratchett";
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
 
-  const { data, error } = useSWR(
-    `https://openlibrary.org/search.json?q=author:${encodeURIComponent(
-      author
-    )}&page=${page}&limit=10`
-  );
-
-  useEffect(() => {
-    if (data) {
-      setPageData(data);
-    }
-  }, [data]);
-
-  function previousPage() {
-    if (page > 1) {
-      setPage(page - 1);
-    }
-  }
-
-  function nextPage() {
-    setPage(page + 1);
-  }
-
-  if (error) {
-    return <p>Unable to load books. Please try again later.</p>;
+  function submitForm(data) {
+    router.push({
+      pathname: "/books",
+      query: Object.fromEntries(
+        Object.entries(data).filter(([key, value]) => value !== "")
+      ),
+    });
   }
 
   return (
     <>
-      <PageHeader text={`Novels by ${author}`} />
+      <PageHeader
+        text="Search"
+        subtext="Search for books using the form below."
+      />
 
-      <Table striped hover>
-        <thead>
-          <tr>
-            <th>Title</th>
-            <th>First Published</th>
-          </tr>
-        </thead>
+      <Form onSubmit={handleSubmit(submitForm)}>
+        <Row>
+          <Col>
+            <Form.Group className="mb-3">
+              <Form.Label>Author</Form.Label>
+              <Form.Control
+                type="text"
+                placeholder="Author"
+                className={errors.author ? "is-invalid" : ""}
+                {...register("author", { required: true })}
+              />
+              {errors.author && (
+                <div className="invalid-feedback">
+                  Author is required.
+                </div>
+              )}
+            </Form.Group>
+          </Col>
 
-        <tbody>
-          {pageData.docs?.map((book) => (
-            <tr
-              key={book.key}
-              onClick={() => router.push(book.key)}
-              style={{ cursor: "pointer" }}
-            >
-              <td>{book.title}</td>
-              <td>{book.first_publish_year || "N/A"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </Table>
+          <Col>
+            <Form.Group className="mb-3">
+              <Form.Label>Title</Form.Label>
+              <Form.Control
+                type="text"
+                placeholder="Title"
+                {...register("title")}
+              />
+            </Form.Group>
+          </Col>
+        </Row>
 
-      <Pagination>
-        <Pagination.Prev
-          onClick={previousPage}
-          disabled={page === 1}
-        />
+        <Row>
+          <Col>
+            <Form.Group className="mb-3">
+              <Form.Label>Subject</Form.Label>
+              <Form.Control
+                type="text"
+                placeholder="Subject"
+                {...register("subject")}
+              />
+            </Form.Group>
+          </Col>
 
-        <Pagination.Item active>{page}</Pagination.Item>
+          <Col>
+            <Form.Group className="mb-3">
+              <Form.Label>Language</Form.Label>
+              <Form.Control
+                type="text"
+                placeholder="Language"
+                {...register("language")}
+              />
+            </Form.Group>
+          </Col>
+        </Row>
 
-        <Pagination.Next onClick={nextPage} />
-      </Pagination>
+        <Form.Group className="mb-3">
+          <Form.Label>First Publication Year</Form.Label>
+          <Form.Control
+            type="number"
+            placeholder="First Publication Year"
+            {...register("first_publish_year")}
+          />
+        </Form.Group>
+
+        <Button variant="primary" type="submit">
+          Search
+        </Button>
+      </Form>
     </>
   );
 }
