@@ -1,6 +1,6 @@
 
 /********************************************************************************
- * WEB422 – Assignment 02
+ * WEB422 – Assignment 03
  *
  * I declare that this assignment is my own work in accordance with Seneca's
  * Academic Integrity Policy:
