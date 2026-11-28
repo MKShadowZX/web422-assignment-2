@@ -1,3 +1,4 @@
+
 import { useAtom } from "jotai";
 import { Row, Col } from "react-bootstrap";
 import { favouritesAtom } from "@/store";
@@ -6,6 +7,10 @@ import BookCard from "@/components/BookCard";
 
 export default function Favourites() {
   const [favouritesList] = useAtom(favouritesAtom);
+
+  if (!favouritesList) {
+    return null;
+  }
 
   if (favouritesList.length === 0) {
     return (
