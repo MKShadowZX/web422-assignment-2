@@ -26,7 +26,7 @@ export default function About(props) {
       <Card>
         <Card.Body>
           <p>
-            My name's Merik Salvadore-Ally and I'm a Seneca Polytechnic student learning web development.
+            My name&apos;s Merik Salvadore-Ally and I&apos;m a Seneca Polytechnic student learning web development.
             This website was created for my WEB422 assignment.
           </p>
 
