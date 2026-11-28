@@ -9,8 +9,9 @@
  *
  * Name: Merik Salvadore-Ally  Student ID: 028966158  Date: 11-27-2026
  *
+ * Vercel App (Deployed) Link: https://web422-assignment-2-flax.vercel.app/
+ *
  ********************************************************************************/
-
 
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/router";
